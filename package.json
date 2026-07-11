@@ -1,0 +1,23 @@
+{
+  "name": "reviewpulsar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ReviewPulsar helps local businesses request reviews, reply faster, recover unhappy customers, and track competitor review gaps.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "lucide-react": "^0.561.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "vite": "^7.2.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
