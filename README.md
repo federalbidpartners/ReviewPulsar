@@ -60,6 +60,18 @@ Lint:
 npm run lint
 ```
 
+## Supabase Security Direction
+
+Supabase is the recommended backend for the first real SaaS version:
+
+- Supabase Auth for owners, staff, and agency users.
+- Postgres tables scoped by account and location.
+- Row-level security on every exposed table.
+- Edge Functions for Twilio, Resend, OpenAI, Google, and Stripe secrets.
+- Audit logs for consent, review requests, reply approvals, and rescue workflows.
+
+See [docs/supabase-security-plan.md](docs/supabase-security-plan.md) and [supabase/schema.sql](supabase/schema.sql).
+
 ## Payments
 
 Stripe is intentionally not wired yet. The front end has pricing and calls to action, but real checkout should be added when you are ready to accept payments and have Stripe products/prices created.

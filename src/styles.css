@@ -27,6 +27,15 @@ button {
   cursor: pointer;
 }
 
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -718,18 +727,24 @@ th {
   font-size: 17px;
 }
 
-.sidebar a {
+.sidebar a,
+.sidebar button {
   min-height: 44px;
   padding: 0 14px;
   color: #334155;
   font-size: 14px;
   font-weight: 850;
   text-decoration: none;
+  text-align: left;
+  background: transparent;
+  border: 0;
   border-radius: 7px;
 }
 
 .sidebar a.active,
-.sidebar a:hover {
+.sidebar a:hover,
+.sidebar button.active,
+.sidebar button:hover {
   color: #2563eb;
   background: #eef4ff;
 }
@@ -959,6 +974,205 @@ ol {
   color: #334155;
 }
 
+.hero-scorecard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 560px;
+  margin-top: 26px;
+  overflow: hidden;
+  background: #dbe3ee;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+}
+
+.hero-scorecard div {
+  display: grid;
+  gap: 6px;
+  min-height: 76px;
+  padding: 14px;
+  background: white;
+}
+
+.hero-scorecard strong {
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.hero-scorecard span {
+  color: #111827;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.security-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 0 38px;
+  background: #e5e7eb;
+  border-bottom: 1px solid #dbe3ee;
+}
+
+.security-band > div {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 4px 12px;
+  min-height: 118px;
+  align-content: center;
+  padding: 20px 26px;
+  background: #ffffff;
+}
+
+.security-band svg {
+  grid-row: span 2;
+  color: #2563eb;
+}
+
+.security-band strong {
+  font-size: 15px;
+}
+
+.security-band span {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.workflow-section {
+  padding: 72px 38px;
+  background: #ffffff;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.section-heading h2,
+.lead-magnet h2 {
+  max-width: 620px;
+  margin: 0;
+  color: #111827;
+  font-size: 42px;
+  line-height: 1.08;
+}
+
+.section-heading p,
+.lead-magnet p {
+  max-width: 560px;
+  margin: 0;
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-card {
+  display: grid;
+  gap: 12px;
+  min-height: 202px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+}
+
+.feature-card svg {
+  color: #2563eb;
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.feature-card p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.lead-magnet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 52px 38px;
+  color: white;
+  background:
+    linear-gradient(135deg, rgba(37, 99, 235, 0.96), rgba(17, 24, 39, 0.98)),
+    #2563eb;
+}
+
+.lead-magnet h2,
+.lead-magnet p {
+  color: white;
+}
+
+.lead-magnet .primary-button {
+  color: #111827;
+  background: #14f195;
+  box-shadow: 0 16px 30px rgba(20, 241, 149, 0.22);
+}
+
+.insight-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.insight-panel h2 {
+  margin: 0;
+}
+
+.insight-panel ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insight-panel li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.insight-panel svg {
+  color: #14b981;
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.report-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px;
+}
+
+.report-card h2 {
+  margin: 0 0 10px;
+}
+
+.report-card p {
+  margin: 0;
+}
+
 @media (max-width: 900px) {
   body {
     min-width: 0;
@@ -982,9 +1196,38 @@ ol {
 
   .hero,
   .pricing-section,
+  .security-band,
+  .workflow-grid,
   .app-shell,
   .two-column,
   .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .security-band {
+    padding: 0;
+  }
+
+  .workflow-section {
+    padding: 44px 18px;
+  }
+
+  .section-heading,
+  .lead-magnet,
+  .report-card {
+    display: grid;
+  }
+
+  .section-heading h2,
+  .lead-magnet h2 {
+    font-size: 34px;
+  }
+
+  .lead-magnet {
+    padding: 42px 18px;
+  }
+
+  .hero-scorecard {
     grid-template-columns: 1fr;
   }
 
